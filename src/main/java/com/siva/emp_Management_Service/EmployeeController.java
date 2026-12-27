@@ -32,4 +32,17 @@ public class EmployeeController {
             }
         }
     }
+    @PutMapping("/updateEmployee/{id}")
+    public void updateEmployee(@RequestBody Employee emp,@PathVariable int id){
+        for(Employee ar:arr){
+            if(ar.id==id){
+                ar.setDepartment(emp.getDepartment());
+                ar.setId(emp.getId());
+                ar.setName(emp.getName());
+                ar.setSalary(emp.getSalary());
+
+            }
+        }
+
+    }
 }
